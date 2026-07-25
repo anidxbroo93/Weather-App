@@ -1,0 +1,1128 @@
+/* ==========================================
+   WEATHER APP PRO V2.0
+   PART 1 - FOUNDATION
+========================================== */
+
+/* Google Font */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* CSS Variables */
+
+:root{
+
+    --primary:#4facfe;
+    --secondary:#00f2fe;
+
+    --glass:rgba(255,255,255,.12);
+    --glass2:rgba(255,255,255,.18);
+
+    --white:#ffffff;
+    --black:#111111;
+
+    --shadow:0 20px 50px rgba(0,0,0,.25);
+
+    --radius:25px;
+
+    --transition:.35s ease;
+
+}
+
+/* Reset */
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow-x:hidden;
+
+    background:linear-gradient(
+    135deg,
+    #4facfe,
+    #00f2fe,
+    #4facfe,
+    #43e97b
+    );
+
+    background-size:400% 400%;
+
+    animation:bgMove 15s infinite ease;
+
+    transition:.5s;
+
+    padding:25px;
+
+}
+
+/* Animated Background */
+
+@keyframes bgMove{
+
+0%{
+
+background-position:0% 50%;
+
+}
+
+50%{
+
+background-position:100% 50%;
+
+}
+
+100%{
+
+background-position:0% 50%;
+
+}
+
+}
+
+/* Floating Circles */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+width:260px;
+height:260px;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.15);
+
+top:-90px;
+left:-90px;
+
+filter:blur(30px);
+
+z-index:-1;
+
+animation:float1 9s infinite ease;
+
+}
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+width:320px;
+height:320px;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.12);
+
+bottom:-120px;
+right:-120px;
+
+filter:blur(40px);
+
+z-index:-1;
+
+animation:float2 11s infinite ease;
+
+}
+
+@keyframes float1{
+
+50%{
+
+transform:translateY(40px);
+
+}
+
+}
+
+@keyframes float2{
+
+50%{
+
+transform:translateY(-40px);
+
+}
+
+}
+
+/* Main Container */
+
+.container{
+
+width:100%;
+
+max-width:520px;
+
+padding:35px;
+
+border-radius:var(--radius);
+
+background:var(--glass);
+
+backdrop-filter:blur(18px);
+
+-webkit-backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.25);
+
+box-shadow:var(--shadow);
+
+transition:var(--transition);
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+/* Glass Shine */
+
+.container::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:-150%;
+
+width:80%;
+
+height:100%;
+
+background:linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.25),
+
+transparent
+
+);
+
+transform:skewX(-25deg);
+
+transition:.8s;
+
+}
+
+.container:hover::before{
+
+left:170%;
+
+}
+
+/* Heading */
+
+.container h1{
+
+text-align:center;
+
+font-size:2.5rem;
+
+font-weight:700;
+
+color:var(--white);
+
+letter-spacing:1px;
+
+margin-bottom:30px;
+
+text-shadow:0 5px 15px rgba(0,0,0,.2);
+
+}
+
+/* Fade Animation */
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(25px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+.container{
+
+animation:fadeUp .8s ease;
+
+}
+/* ==========================================
+   WEATHER APP PRO V2.0
+   PART 2 - SEARCH & BUTTONS
+========================================== */
+
+/* Search Box */
+
+.search-box{
+
+    display:flex;
+
+    gap:12px;
+
+    margin-bottom:20px;
+
+}
+
+.search-box input{
+
+    flex:1;
+
+    height:58px;
+
+    padding:0 20px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.18);
+
+    backdrop-filter:blur(10px);
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:500;
+
+    transition:var(--transition);
+
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+
+}
+
+.search-box input::placeholder{
+
+    color:rgba(255,255,255,.75);
+
+}
+
+.search-box input:focus{
+
+    transform:scale(1.02);
+
+    background:rgba(255,255,255,.25);
+
+    box-shadow:
+    0 0 0 3px rgba(255,255,255,.15),
+    0 10px 25px rgba(0,0,0,.25);
+
+}
+
+/* Search Button */
+
+.search-box button{
+
+    width:130px;
+
+    border:none;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    color:white;
+
+    background:linear-gradient(135deg,#007BFF,#00C6FF);
+
+    transition:var(--transition);
+
+    box-shadow:0 10px 20px rgba(0,123,255,.35);
+
+}
+
+.search-box button:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 18px 30px rgba(0,123,255,.45);
+
+}
+
+.search-box button:active{
+
+    transform:scale(.95);
+
+}
+
+.search-box button:disabled{
+
+    opacity:.6;
+
+    cursor:not-allowed;
+
+}
+
+/* Top Buttons */
+
+.top-buttons{
+
+    display:flex;
+
+    gap:12px;
+
+    margin-bottom:28px;
+
+}
+
+.top-buttons button{
+
+    flex:1;
+
+    height:52px;
+
+    border:none;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    color:white;
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(10px);
+
+    transition:var(--transition);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+
+}
+
+.top-buttons button:hover{
+
+    transform:translateY(-3px);
+
+    background:rgba(255,255,255,.25);
+
+}
+
+.top-buttons button:active{
+
+    transform:scale(.95);
+
+}
+
+/* Ripple Effect */
+
+.search-box button,
+.top-buttons button{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.search-box button::before,
+.top-buttons button::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:220px;
+
+    height:220px;
+
+    background:rgba(255,255,255,.25);
+
+    border-radius:50%;
+
+    top:50%;
+
+    left:50%;
+
+    transform:translate(-50%,-50%) scale(0);
+
+    transition:.6s;
+
+}
+
+.search-box button:hover::before,
+.top-buttons button:hover::before{
+
+    transform:translate(-50%,-50%) scale(1.5);
+
+    opacity:0;
+
+}
+
+/* Mobile */
+
+@media(max-width:650px){
+
+.search-box{
+
+    flex-direction:column;
+
+}
+
+.search-box button{
+
+    width:100%;
+
+    height:55px;
+
+}
+
+.top-buttons{
+
+    flex-direction:column;
+
+}
+
+}
+/* ==========================================
+   WEATHER APP PRO V2.0
+   PART 3 - WEATHER CARD
+========================================== */
+
+.weather{
+
+    animation:fadeUp .8s ease;
+
+}
+
+/* City Name */
+
+#cityName{
+
+    text-align:center;
+
+    color:white;
+
+    font-size:2rem;
+
+    font-weight:700;
+
+    margin-top:10px;
+
+    margin-bottom:10px;
+
+}
+
+/* Weather Icon */
+
+#weatherIcon{
+
+    width:150px;
+
+    height:150px;
+
+    display:block;
+
+    margin:15px auto;
+
+    filter:drop-shadow(0 10px 25px rgba(0,0,0,.25));
+
+    animation:floatIcon 3s ease-in-out infinite;
+
+}
+
+@keyframes floatIcon{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+/* Temperature */
+
+#temperature{
+
+    text-align:center;
+
+    font-size:4.5rem;
+
+    font-weight:800;
+
+    color:white;
+
+    line-height:1;
+
+    margin-bottom:12px;
+
+    text-shadow:0 5px 20px rgba(0,0,0,.25);
+
+}
+
+/* Description */
+
+#description{
+
+    text-align:center;
+
+    color:white;
+
+    font-size:1.2rem;
+
+    text-transform:capitalize;
+
+    margin-bottom:30px;
+
+    opacity:.95;
+
+}
+
+/* Main Details */
+
+.details{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:15px;
+
+    margin-bottom:20px;
+
+}
+
+.details p{
+
+    background:rgba(255,255,255,.15);
+
+    padding:18px;
+
+    border-radius:18px;
+
+    color:white;
+
+    font-weight:600;
+
+    text-align:center;
+
+    transition:.35s;
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,.18);
+
+}
+
+.details p:hover{
+
+    transform:translateY(-5px);
+
+    background:rgba(255,255,255,.22);
+
+}
+
+/* Extra Details */
+
+.extra-details{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:12px;
+
+    margin-bottom:20px;
+
+}
+
+.extra-details p{
+
+    background:rgba(255,255,255,.13);
+
+    padding:16px;
+
+    border-radius:16px;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:.95rem;
+
+    transition:.3s;
+
+}
+
+.extra-details p:hover{
+
+    transform:scale(1.05);
+
+    background:rgba(255,255,255,.22);
+
+}
+
+/* Sunrise Sunset */
+
+.sun-details{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:15px;
+
+    margin-top:10px;
+
+}
+
+.sun-details p{
+
+    background:linear-gradient(
+    135deg,
+    rgba(255,255,255,.18),
+    rgba(255,255,255,.08));
+
+    border-radius:18px;
+
+    padding:18px;
+
+    text-align:center;
+
+    color:white;
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+.sun-details p:hover{
+
+    transform:translateY(-5px);
+
+}
+
+/* Small Fade */
+
+.weather>*{
+
+    animation:fadeUp .8s ease;
+
+}
+
+/* Divider */
+
+.weather::after{
+
+    content:"";
+
+    display:block;
+
+    width:100%;
+
+    height:1px;
+
+    background:rgba(255,255,255,.2);
+
+    margin-top:35px;
+
+}
+
+/* Mobile */
+
+@media(max-width:650px){
+
+#temperature{
+
+font-size:3.5rem;
+
+}
+
+#cityName{
+
+font-size:1.6rem;
+
+}
+
+.details{
+
+grid-template-columns:1fr;
+
+}
+
+.extra-details{
+
+grid-template-columns:1fr;
+
+}
+
+.sun-details{
+
+grid-template-columns:1fr;
+
+}
+
+}
+/* ==========================================
+   WEATHER APP PRO V2.0
+   PART 4 - FORECAST • RECENT • FOOTER
+========================================== */
+
+/* Forecast Section */
+
+.forecast{
+
+    margin-top:35px;
+
+}
+
+.forecast h2{
+
+    color:white;
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+    font-size:1.7rem;
+
+    font-weight:700;
+
+}
+
+#forecastContainer{
+
+    display:grid;
+
+    grid-template-columns:repeat(5,1fr);
+
+    gap:12px;
+
+}
+
+.forecast-card{
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    border-radius:20px;
+
+    padding:15px 10px;
+
+    text-align:center;
+
+    transition:.35s;
+
+    cursor:pointer;
+
+}
+
+.forecast-card:hover{
+
+    transform:translateY(-8px) scale(1.05);
+
+    background:rgba(255,255,255,.25);
+
+    box-shadow:0 15px 25px rgba(0,0,0,.25);
+
+}
+
+.forecast-card h3{
+
+    color:white;
+
+    margin-bottom:10px;
+
+    font-size:1rem;
+
+}
+
+.forecast-card img{
+
+    width:65px;
+
+    height:65px;
+
+    margin:5px auto;
+
+    display:block;
+
+}
+
+.forecast-card p{
+
+    color:white;
+
+    margin-top:6px;
+
+    font-size:.9rem;
+
+}
+
+/* Recent Searches */
+
+.recent{
+
+    margin-top:35px;
+
+}
+
+.recent h2{
+
+    color:white;
+
+    text-align:center;
+
+    margin-bottom:18px;
+
+}
+
+#recentSearches{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:10px;
+
+}
+
+.search-chip{
+
+    background:rgba(255,255,255,.18);
+
+    color:white;
+
+    padding:10px 18px;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-size:.9rem;
+
+    border:1px solid rgba(255,255,255,.2);
+
+}
+
+.search-chip:hover{
+
+    background:white;
+
+    color:#222;
+
+    transform:translateY(-4px);
+
+}
+
+/* Footer */
+
+footer{
+
+    margin-top:35px;
+
+    text-align:center;
+
+    color:rgba(255,255,255,.8);
+
+    font-size:.85rem;
+
+    border-top:1px solid rgba(255,255,255,.15);
+
+    padding-top:20px;
+
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:white;
+
+    border-radius:50px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+/* Dark Mode */
+
+.dark{
+
+    background:linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b,
+    #111827);
+
+}
+
+.dark .container{
+
+    background:rgba(20,20,30,.45);
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.dark .forecast-card,
+
+.dark .details p,
+
+.dark .extra-details p,
+
+.dark .sun-details p{
+
+    background:rgba(255,255,255,.08);
+
+}
+
+/* Mobile */
+
+@media(max-width:900px){
+
+#forecastContainer{
+
+grid-template-columns:repeat(3,1fr);
+
+}
+
+}
+
+@media(max-width:600px){
+
+.container{
+
+padding:22px;
+
+}
+
+.container h1{
+
+font-size:2rem;
+
+}
+
+#forecastContainer{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+#weatherIcon{
+
+width:120px;
+
+height:120px;
+
+}
+
+#temperature{
+
+font-size:3rem;
+
+}
+
+footer{
+
+font-size:.75rem;
+
+}
+
+}
+
+@media(max-width:400px){
+
+#forecastContainer{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+/* End */
+
+.container,
+.forecast-card,
+.details p,
+.extra-details p,
+.sun-details p,
+.search-chip{
+
+transition:all .35s ease;
+
+}

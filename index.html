@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather App</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🌦 Weather App</h1>
+
+        <!-- Search -->
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="city"
+                placeholder="Enter City Name">
+
+            <button id="searchBtn">
+                Search
+            </button>
+
+        </div>
+
+        <!-- Extra Buttons -->
+
+        <div class="top-buttons">
+
+            <button id="locationBtn">
+                📍 Current Location
+            </button>
+
+            <button id="themeBtn">
+                🌙 Dark Mode
+            </button>
+
+        </div>
+
+        <!-- Current Weather -->
+
+        <div class="weather">
+
+            <h2 id="cityName">
+                City Name
+            </h2>
+
+            <img
+                id="weatherIcon"
+                src=""
+                alt="Weather Icon">
+
+            <h1 id="temperature">
+                0°C
+            </h1>
+
+            <p id="description">
+                Weather Description
+            </p>
+
+            <div class="details">
+
+                <p id="humidity">
+                    Humidity :
+                </p>
+
+                <p id="wind">
+                    Wind :
+                </p>
+
+            </div>
+
+            <div class="extra-details">
+
+                <p id="feelsLike">
+                    Feels Like :
+                </p>
+
+                <p id="pressure">
+                    Pressure :
+                </p>
+
+                <p id="visibility">
+                    Visibility :
+                </p>
+
+            </div>
+
+            <div class="sun-details">
+
+                <p id="sunrise">
+                    🌅 Sunrise :
+                </p>
+
+                <p id="sunset">
+                    🌇 Sunset :
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Forecast -->
+
+        <div class="forecast">
+
+            <h2>
+                📅 5-Day Forecast
+            </h2>
+
+            <div id="forecastContainer">
+
+            </div>
+
+        </div>
+
+        <!-- Recent Searches -->
+
+        <div class="recent">
+
+            <h2>
+                🕒 Recent Searches
+            </h2>
+
+            <div id="recentSearches">
+
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+
+        <footer>
+
+            <p>
+                Made with ❤️ using HTML • CSS • JavaScript • OpenWeather API
+            </p>
+
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
